@@ -5637,3 +5637,307 @@ manual's version header lists the §3.5 amendment with today's date, the
 
 **Status:** AGENT-CLOSED — re-staged on `wip/readme`; commit and push by the
 operator.
+
+## P-PROCESS.C2 — method v3 in the contract documents (plan, 2026-11-27)
+
+**Operator calls (11-26 and 11-27; approval 11-27), as rules:**
+1. Review roles. The operator reads the ranked risks of the close-report at
+   a depth they choose and challenges at least one thing per review. The
+   planning and review session reads the diff before every commit to main,
+   a chunk or not. Close-reports still never propose the challenge. That
+   session has one name in every place this chunk touches: planning and
+   review session.
+2. Review depth. The planning and review session reads every changed line.
+   A generated file, a lockfile and a binary file get a check against their
+   source instead, named in the review. For a flagged diff it also reads
+   the tests named as proofs. Its review says what it read. The cross-model
+   audit and the two-speed sentence leave the manual.
+3. Predictions. Before a significant step the agent states its own and asks
+   the planning and review session for its; the answer comes back with the
+   approval, and without it the agent stops and asks before building. The
+   operator is not asked. At the close, one line of the close-report says
+   whether the agent's own held, with the evidence; the agent does not
+   score the other session's. Predictions and their results go into no
+   tracked file, this log included; the lines already in the ledger and in
+   this log stay as history. The words about scoring at checkpoints leave
+   manual §3.5, the ledger head and the roadmap. The range in the two
+   rewritten sentences is DL-001 to DL-004.
+4. File work. File tools and commands stay inside the repo: no listing or
+   searching of the home folder or of any other directory, no temporary
+   files outside the repo, the agent app's own memory and scratch folders
+   included. Manual §1.2 gets one sentence on paths.
+5. Security fixes. A fix for a weakness that is not yet public starts with
+   a stop before any branch or push. The operator chooses the route. The
+   private route is on trial.
+6. Roadmap. The v0.1 heading states the ship date and the tag; one sentence
+   points to the README for what shipped; the list is not rewritten.
+7. Ledger DL-001. The checkpoint line states what followed the verdict of
+   2026-09-23 and that the method became v3.
+8. Version. The method is v3 from 2026-11-27. The manual's version lines
+   record v2.1 as retired; the three headings that named v2.1 follow. The
+   v3 tag is the operator's, after the commit to main.
+9. Every step is [D]. Budget 25. Branch `wip/process`; the agent stages and
+   stops. The text is the operator's approved text of 11-27. Searches with
+   grep, cut and awk are accepted for the proofs of this chunk.
+
+**Goal:** the four documents state these rules, and no sentence the rules
+touch still states the old practice.
+**Files:** `AGENTS.md`, `agentic_operating_manual.md`,
+`docs/decision-ledger.md`, `ROADMAP.md`, this log (two entries),
+`TRACKER.md` (generated; expected unchanged).
+**Ladder:** Markdown only — no build or test run (precedent P10.C2). The
+proofs below and the janitor stand in; the searches and `--check` run
+twice. Load-bearing: no, by the manual's §2 list. No new dependency. No
+open blocker in `TRACKER.md` (B008 is minor).
+
+**Proof 1 — searches.** Lines that contain the phrase
+(`grep -c -F -- '<phrase>' <file>`), now → after. "Now" was counted on the
+files at `7badd65`. "After" was counted on the approved text applied in
+memory, with no file written; the same run found each passage to be
+replaced exactly once. The row "review session, the full name taken out
+first" is `sed 's/planning and review session//g' <file> | grep -c -F
+'review session'`.
+
+```
+AGENTS.md                                                now  after
+against the diff                                           1    0
+review chat                                                1    0
+planning and review session                                0    3
+review session, the full name taken out first              0    0
+a separate Claude session                                  1    1
+no second-vendor review is in place                        1    1
+its ranked risks at a depth they choose                    0    1
+the planning and review session reads the                  0    1
+diff from the wip branch, always                           0    1
+This holds for every commit to main                        0    1
+File tools and commands stay inside the repo               0    1
+no temporary files outside the repo                        0    1
+agent app's own memory and scratch folders                 0    1
+harness                                                    0    0
+Predictions and their results go into no tracked file      0    1
+security weakness                                          0    1
+stop before any branch or push                             0    1
+never touches a public                                     0    0
+The operator chooses the route for that                    0    1
+on trial (operator, since 2026-11-27)                      0    1
+draft security advisory                                    0    1
+until `npm install` has run                                0    1
+v2.1                                                       2    0
+(v3 — see manual Part 3)                                   0    1
+as amended by Part 3                                       0    1
+
+agentic_operating_manual.md                              now  after
+against the diff                                           1    0
+cross-model                                                1    0
+real reading                                               1    0
+Two-speed                                                  1    0
+100% comprehension                                         1    0
+Ask the operator for a prediction                          1    0
+scored                                                     1    0
+at checkpoints                                             1    0
+DL-001 to DL-005                                           1    0
+DL-001 to DL-004                                           0    1
+planning and review session                                0    5
+review session, the full name taken out first              0    0
+every changed line                                         0    1
+Three kinds                                                0    1
+reads the tests named as its proofs                        0    1
+Its review says what it read                               0    1
+it prepares the operator's prompts and decisions           0    1
+state your own prediction                                  0    1
+ask the planning and review session                        0    1
+If the approval comes without it, stop and ask for it      0    1
+The operator is not asked for                              0    1
+do not score the                                           0    1
+none goes into LOOPLOG                                     0    1
+Paths given to these commands stay inside the repo         0    1
+v2.1                                                       4    3
+v2.1 (retired 2026-11-27                                   0    1
+v2.1 amendment                                             1    0
+v3                                                         0    3
+v3 (active, 2026-11-27                                     0    1
+§3.0 review roles                                          0    1
+2026-10-15 amendment                                       1    1
+Contract (v3)                                              0    1
+amended by Part 3.2                                        0    1
+
+docs/decision-ledger.md                                  now  after
+scored at checkpoints                                      1    0
+results are kept outside the repo                          0    1
+DL-001 to DL-005                                           1    0
+DL-001 to DL-004                                           0    1
+re-score 2026-10-07                                        1    0
+Verdict (2026-11-03                                        0    1
+On 2026-11-27 the method became v3                         0    1
+^- Prediction   (regex: grep -c -E)                        7    7
+
+ROADMAP.md                                               now  after
+in progress, target 2026-10-20                             1    0
+shipped 2026-10-15, tag v0.1.0                             0    1
+not all of it shipped                                      0    1
+place search, GPX track overlay                            1    1
+scored at checkpoints                                      1    0
+carry a prediction                                         1    0
+carry their reasons                                        0    1
+```
+
+**Proof 2 — pointers.** Each target the new text points to exists, one line
+each, now and after. Manual headings: `### 1.2 EXECUTE phase`,
+`### 1.4 Stopping conditions`, `## Part 2`, `### Reporting format`,
+`## Part 3`, `### 3.0 Role shift`, `### 3.1 Collaboration mode`,
+`### 3.2 Review summary`, `### 3.5 Predictions`. README whole lines
+(`grep -c -x -F`): `## What v0.1 is`, `## Not in v0.1`. Files: `README.md`,
+`AGENTS.md`, `agentic_operating_manual.md`, `docs/decision-ledger.md`,
+`.githooks/pre-commit`. `package.json` has the `prepare` script that sets
+the hooks path (the `npm install` clause of the security-fix bullet).
+**Proof 3 — scope.** After staging, `git diff --cached --numstat` shows five
+files and no sixth, added/removed: `AGENTS.md` 37/7, `ROADMAP.md` 5/2,
+`agentic_operating_manual.md` 39/18, `docs/decision-ledger.md` 3/3,
+`freehike-core/LOOPLOG.md` N/0.
+**Proof 4 — history.** This log: 0 removed lines. Ledger `^- Prediction`
+lines: 7 → 7.
+**Proof 5 — janitor.** `--fix`, then `--check` twice, then `--check --staged`
+after staging. Each reports what it reports at `7badd65`: clean, 10 debt,
+1 bug, 0 exemptions, 0 warnings; `TRACKER.md` unchanged.
+
+**Steps** (all [D]; each of 3–19 is checked by the proof-1 rows of its text
+and by its file's numstat):
+1. Branch `wip/process` from main at `7badd65`.
+2. This plan entry.
+3. `AGENTS.md`, hard rules: two bullets after the TRACKER/LOOPLOG bullet
+   (file work; predictions).
+4. `AGENTS.md`, heading "Operator interaction": v3.
+5. `AGENTS.md`, close-report bullet: the operator reads the ranked risks.
+6. `AGENTS.md`, handoff: the wip bullet; the security-fix bullet after it.
+7. `AGENTS.md`, process facts: the name.
+8. Manual, version lines (three become four).
+9. Manual §1.2: the sentence on paths under the Bash whitelist.
+10. Manual, heading "Reporting format".
+11. Manual, the paragraph after the report block.
+12. Manual, heading "Part 3".
+13. Manual §3.0.
+14. Manual §3.1, the prediction bullet.
+15. Manual §3.5.
+16. Ledger head.
+17. Ledger DL-001, checkpoint line.
+18. Roadmap: v0.1 heading and one sentence.
+19. Roadmap, "How decisions get made": first sentence.
+20. Proofs 1, 2 and 4, twice (read-only).
+21. Janitor `--fix`, then `--check` twice.
+22. Close entry.
+23. Stage the five files; then proof 3 and the janitor on staged content
+    (read-only).
+
+Counting rule (as in the plan entry of 2026-09-14): one Write/Edit call or
+one state-changing command (branch, janitor `--fix`, `git add`) = 1; reads,
+searches, `--check` runs and `git diff` are not counted. Planned 22
+(steps 1–19, 21's `--fix`, 22, 23's `git add`); budget 25.
+
+Layout, flagged for the operator's veto in the close-report: the §1.2
+sentence stands as a paragraph of its own inside the Bash bullet, with one
+empty line above it — without that line Markdown joins the sentence to the
+last whitelist item. Line breaks are the approved text's own.
+
+### P-PROCESS.C2 — execution + close (2026-11-27)
+
+No tracked item opens or closes here.
+
+- Text: the approved text of 11-27 is in place, nineteen blocks in
+  seventeen edits, each at the first attempt. `AGENTS.md` five edits (the
+  two hard-rule bullets; the heading; the close-report bullet; the wip
+  bullet with the security-fix bullet; process facts). Manual eight
+  (version lines; the §1.2 sentence; the two headings; the paragraph after
+  the report block; §3.0; §3.1; §3.5). Ledger two (head; DL-001 checkpoint
+  line). Roadmap two (v0.1 heading with one sentence; "How decisions get
+  made").
+- Proof 1, run twice after the edits: all 73 rows of the plan's tables at
+  their "after" count, 0 mismatches in both runs (`AGENTS.md` 25, manual
+  33, ledger 8, roadmap 7). The search for `review session` with the full
+  name taken out first also ran on the ledger and the roadmap: 0 and 0.
+- Proof 2, twice: the nine manual headings, the two README lines, the five
+  files and the `prepare` script, each found once.
+- Proof 4: this log 200 lines added and 0 removed before this entry;
+  ledger `^- Prediction` lines 7.
+- Proof 5: janitor `--fix` regenerated `TRACKER.md` without a change;
+  `--check` twice: clean, 10 debt, 1 bug, 0 exemptions, 0 warnings.
+- Proof 3 before staging (`git diff --numstat`): `AGENTS.md` 37/7,
+  `ROADMAP.md` 5/2, `agentic_operating_manual.md` 39/18,
+  `docs/decision-ledger.md` 3/3, as planned; `TRACKER.md` is not among the
+  changed files. The staged numstat and `--check --staged` run after the
+  `git add` that follows this entry; their results are in the session's
+  close-report.
+- Flagged for the operator's veto: the §1.2 sentence stands as a paragraph
+  of its own inside the Bash bullet, with one empty line above it (two
+  added lines for one sentence). No other deviation from the approved
+  text; its line breaks are kept.
+- Not run: any build or test (Markdown only, as planned). Of the CI jobs,
+  the tracker check is the `--check` above; the janitor self-test works on
+  its own fixtures and the frontend job reads none of the four documents,
+  so neither was run here.
+
+Promotion valve: no candidate. Steps: 22/25 by the declared rule (branch 1,
+plan entry 1, `AGENTS.md` 5, manual 8, ledger 2, roadmap 2, janitor `--fix`
+1, this entry 1, the `git add` that follows 1). Pivots: 0. No failed edit.
+
+**Status:** AGENT-CLOSED — staged on `wip/process`; commit and push by the
+operator.
+
+### P-PROCESS.C2 — addendum (2026-11-27)
+
+**Operator calls (11-27), as rules:** budget 25 → 27; `README.md` joins
+the chunk's files; every step is [D]; three additions after AGENT-CLOSED,
+on top of the operator's first commit on `wip/process`:
+1. Manual head: the last version line says only that Parts 1–2 remain
+   binding mechanics.
+2. `AGENTS.md`, process facts: the planning and review session prepares
+   the operator's prompts and decisions and reviews plans, diffs and
+   close-reports.
+3. `README.md`, "How it's built": the separate Claude session reviews
+   plans, diffs and close reports.
+
+**Proof rows.** Lines that contain the phrase, now → after; counted before
+the first edit and twice after the third, 0 mismatches in both runs.
+
+```
+agentic_operating_manual.md                              now  after
+changes the operator's role, not the loop                  1    0
+v3, like v2.1                                              1    0
+v2.1                                                       3    2
+v3                                                         3    2
+Parts 1–2 remain binding mechanics                         1    1
+
+AGENTS.md                                                now  after
+planning and review session                                3    3
+no second-vendor review is in place                        1    1
+
+README.md                                                now  after
+Plans and close reports are reviewed                       1    0
+Plans, diffs and close reports are reviewed                0    1
+A review by a model from a second vendor is not in place.  1    1
+review session                                             0    0
+```
+
+Whole-line rows (`grep -c -x -F`), nine: the manual's line 7 as it stood
+1 → 0 and as approved 0 → 1; `AGENTS.md` line 130 as it stood 1 → 0, its
+two approved lines 0 → 1 each, the line above and the line below them
+1 → 1 each; `README.md` line 96 as it stood 1 → 0 and as approved 0 → 1.
+`README.md` keeps 118 lines.
+
+- The plan's tables, run again twice: all 73 rows at their counts, two
+  manual rows restated by addition 1 — `v2.1` 3 → 2 and `v3` 3 → 2.
+- Janitor `--check` twice: clean, 10 debt, 1 bug, 0 exemptions, 0
+  warnings. `--fix` was not run: the budget has no step for it, and
+  `--check` covers `TRACKER.md` drift.
+- Scope before staging (`git diff --numstat`): `AGENTS.md` 2/1,
+  `README.md` 1/1, `agentic_operating_manual.md` 1/1. The staged numstat
+  and `--check --staged` follow the `git add` after this entry; their
+  results are in the session's close-report.
+- One count command was built wrongly on the first try (one flag swallowed
+  the next) and was run again correctly before the first edit; reads only.
+
+Promotion valve: no candidate. Steps: 27/27 by the declared rule (first
+pass 22; here: three edits 3, this entry 1, the `git add` that follows 1).
+Pivots: 0. No failed edit.
+
+**Status:** AGENT-CLOSED — staged on `wip/process` for the operator's
+second commit; commit and push by the operator.

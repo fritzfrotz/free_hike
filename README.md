@@ -93,7 +93,7 @@ The constraint is zero infrastructure cost: no tile server, no routing API, no a
 
 FreeHike is written by an AI coding agent under the control of a human operator:
 - Work is cut into test-first chunks, and each chunk names its proofs before any code is written.
-- Plans and close reports are reviewed by a separate Claude session working with the operator. A review by a model from a second vendor is not in place.
+- Plans, diffs and close reports are reviewed by a separate Claude session working with the operator. A review by a model from a second vendor is not in place.
 - Tests, CI and a tracker janitor check the work mechanically.
 - The operator approves dependencies, architecture changes and every commit.
 

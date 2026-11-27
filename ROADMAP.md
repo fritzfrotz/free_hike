@@ -4,7 +4,10 @@ FreeHike's claim: the phone does the map server's job. Raw OpenStreetMap
 data goes in, a browsable map comes out, entirely on-device, with no tile
 server to trust. Everything below is ordered by what proves that claim.
 
-## v0.1 — the sovereign map (in progress, target 2026-10-20)
+## v0.1 — the sovereign map (shipped 2026-10-15, tag v0.1.0)
+
+The list below is the scope as it was set, and not all of it shipped:
+what did is in the README (`README.md`, "What v0.1 is" and "Not in v0.1").
 
 Scope is closed. Done means:
 
@@ -70,6 +73,6 @@ Play Store, multiple regions, new features.
 
 ## How decisions get made
 
-Load-bearing decisions carry a prediction and are scored at checkpoints.
+Load-bearing decisions carry their reasons in the decision ledger.
 See `docs/decision-ledger.md`. Process contract: `AGENTS.md` and
 `agentic_operating_manual.md`.

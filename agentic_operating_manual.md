@@ -1,9 +1,10 @@
 # FreeHike Agentic Operating Manual
 
 > v1 (retired 2026-09-09) — built everything up to v0.1 finish-line start.
-> v2.1 (active, 2026-09-09; 2026-09-23 amendment: §1.4 budget; 2026-10-15 amendment: §3.5 predictions outside the repo) — see Part 3. v2 (mandatory hand-coding as
+> v2.1 (retired 2026-11-27; active from 2026-09-09; 2026-09-23 amendment: §1.4 budget; 2026-10-15 amendment: §3.5 predictions outside the repo). v2 (mandatory hand-coding as
 > training) was drafted and dropped before first use as artificial slowdown.
-> Parts 1–2 remain binding mechanics; v2.1 changes the operator's role, not the loop.
+> v3 (active, 2026-11-27; against v2.1: §1.2 paths, Part 2 Reporting format and §3.0 review roles, §3.1 and §3.5 predictions) — see Part 3.
+> Parts 1–2 remain binding mechanics.
 
 **Scope:** All agent-driven work on the `freehike-core` Rust workspace (the zero-cost
 edge-compute compiler defined in
@@ -66,6 +67,8 @@ planning.
   - repo scripts under `freehike-core/scripts/` (mem gate, kill/resume harness, golden diff)
   - read-only git: `git status`, `git diff`, `git log`
   - read-only inspection: `nm`, `otool -L`, `file`, `shasum`, `ls`, `wc`
+
+  Paths given to these commands stay inside the repo; no temporary files outside it.
 - One `cargo fetch` per chunk to resolve dependencies **already approved in the plan**.
 
 **HITL (stop and ask):**
@@ -227,7 +230,7 @@ protocol recognizes.
 | FFI crate / bridge | ● | ● | | | ● |
 | **Phase exit** | ● | ● | ● | ● | ● |
 
-### Reporting format (end of every loop; v2.1 amendment — see Part 3.2)
+### Reporting format (end of every loop; amended by Part 3.2)
 
 Every close-report opens with the review summary, ranked by risk:
 
@@ -252,24 +255,34 @@ Next: <proposed next chunk>
 Load-bearing diffs (storage, sync, checkpoint/resume, compile pipeline
 correctness, memory budget, on-disk/wire formats, architecture — this
 list is the single definition; AGENTS.md points here) are flagged as
-such: those get real reading and a cross-model audit before merge.
-Two-speed review is the standard; 100% comprehension of every diff is
-not. `AGENT-CLOSED` = tests green-locked (§1.4), close proposed.
-`OPERATOR-CLOSED` is written only in the LOOPLOG, by or on behalf of the
-operator (§3.1).
+such. The planning and review session (§3.0) reads the diff, always,
+before the operator's commit to main: every changed line. Three kinds
+of file get a check against their source in place of a line-by-line
+read: a file whose first lines say it is generated, a lockfile, and a
+binary file (size and checksum). The review names each such file and
+the check used. For a flagged diff the planning and review session also
+reads the tests named as its proofs. Its review says what it read. The
+operator reads the ranked risks at a depth they choose and challenges
+at least one thing per review. `AGENT-CLOSED` = tests green-locked
+(§1.4), close proposed. `OPERATOR-CLOSED` is written only in the
+LOOPLOG, by or on behalf of the operator (§3.1).
 
 Escalations always include verbatim failing output — never a paraphrase.
 
 ---
 
-## Part 3 — Operator Interaction Contract (v2.1)
+## Part 3 — Operator Interaction Contract (v3)
 
 ### 3.0 Role shift
 
 The human moves from orchestrator to decision-maker/auditor. Agent
-proposes with trade-offs; human calls it; agent implements; human
-reviews the close-report's risk summary against the diff, at a depth
-the human chooses, with at least one challenge.
+proposes with trade-offs; human calls it; agent implements; the
+planning and review session (a separate Claude session working with
+the operator: it prepares the operator's prompts and decisions and
+reviews the agent's plans, diffs and close-reports) reads the diff,
+always, before the commit to main; human reads the ranked risks of the
+close-report, at a depth the human chooses, with at least one
+challenge.
 
 ### 3.1 Collaboration mode
 
@@ -284,9 +297,16 @@ Default is DECISION mode unless the operator says "just do it":
   mid-chunk returns to DECISION mode before the chunk continues.
 * Load-bearing choices: also steelman the losing option and state what
   would make the recommendation wrong.
-* Ask the operator for a prediction before significant steps: "What do
-  you expect this to do / where do you think it breaks?" "Significant" =
-  any load-bearing change per the §2 Reporting format.
+* Before a significant step, state your own prediction: what you expect
+  to happen and where it breaks first, with the check that would prove
+  it wrong. In the same message, ask the planning and review session
+  for its prediction; its answer comes back with the operator's
+  approval. If the approval comes without it, stop and ask for it
+  before you build. Take it into account. The operator is not asked for
+  a prediction. At the close, one line of the close-report says whether
+  your own prediction held, with the evidence; do not score the
+  planning and review session's. "Significant" = any load-bearing
+  change per the §2 Reporting format.
 * Never mark an item done on your own say-so. The agent's §2 report
   status is `AGENT-CLOSED` (tests green-locked per §1.4, close
   proposed). `OPERATOR-CLOSED` is written only in the LOOPLOG, by or on
@@ -328,6 +348,7 @@ Decided upfront, never in the moment.
 ### 3.5 Predictions
 
 Load-bearing decisions carry their reasons in `docs/decision-ledger.md`.
-Predictions ("expect …; wrong if …") are kept outside the repo and scored
-at checkpoints. DL-001 to DL-005 keep their recorded predictions as
-history.
+Predictions ("expect …; wrong if …") and their results are stated in the
+session and carried by the operator; none goes into LOOPLOG, the ledger
+or any other tracked file. DL-001 to DL-004 keep their recorded
+predictions as history, and so do the LOOPLOG entries up to 2026-10-12.

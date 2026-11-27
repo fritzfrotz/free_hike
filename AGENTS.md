@@ -46,6 +46,16 @@ violate these most)
 - `git commit` belongs to the operator unless explicitly delegated this session.
 - Never hand-edit `TRACKER.md` (generated) or rewrite LOOPLOG history
   (append-only).
+- File tools and commands stay inside the repo: read, search and write
+  files only inside it. No listing or searching of the home folder or of
+  any other directory; no temporary files outside the repo. What a build
+  or tool does outside the repo by itself (the toolchains' own caches, a
+  device on the cable) is not the agent's file work. This holds for the
+  agent app's own memory and scratch folders too.
+- Predictions and their results go into no tracked file: not LOOPLOG,
+  not the decision ledger (manual §3.5). They are stated in the session
+  and carried by the operator. LOOPLOG entries up to 2026-10-12 carry
+  prediction lines; that is history, not a model.
 - Anything written to a tracked file (LOOPLOG, reports, code, docs)
   names a device or machine by model and OS version only — never
   serials, UDIDs, hostnames, login names, home-folder paths, email
@@ -63,7 +73,7 @@ violate these most)
   never a wip hash), what was done, pass/fail per item, findings in
   plain words.
 
-## Operator interaction (v2.1 — see manual Part 3)
+## Operator interaction (v3 — see manual Part 3)
 
 - Default is DECISION mode: before implementing, present options,
   trade-offs, a recommendation and why, then STOP and wait for the
@@ -72,8 +82,8 @@ violate these most)
   Reporting format): steelman the losing option and state what
   would have to be true for the recommendation to be wrong.
 - Every close-report leads with the risk-ranked review summary
-  (manual Part 2 reporting format, v2.1 amendment). The operator reviews
-  it against the diff at a depth they choose and will challenge at
+  (manual Part 2 reporting format, as amended by Part 3). The operator
+  reads its ranked risks at a depth they choose and will challenge at
   least one thing per review. Answer the challenge; do not comply
   reflexively. If the challenge is wrong, say so and defend the code.
 - Honesty: never open by agreeing; disagree before doing work; concede
@@ -83,9 +93,28 @@ violate these most)
 ## Handoff and budget (added 2026-09-23)
 
 - At AGENT-CLOSED, stage the chunk and stop. The operator commits it to
-  a `wip/<chunk>` branch and pushes, so a review chat can clone it. Main
-  is untouched. The operator deletes the wip branch once the real commit
-  lands on main.
+  a `wip/<chunk>` branch and pushes. Main is untouched. Before the
+  operator's commit to main, the planning and review session reads the
+  diff from the wip branch, always. This holds for every commit to main,
+  a chunk or not. The operator deletes the wip branch once the real
+  commit lands on main.
+- A fix for a security weakness that is not yet public starts with a
+  stop. When the operator says a change is such a fix, or you judge that
+  it closes such a weakness (anything that lets a download, another app
+  or another person harm a user of a released build or read their data),
+  stop before any branch or push and ask; in doubt, ask. Until the
+  operator has answered, write no line about the weakness into a tracked
+  file (LOOPLOG, tracker tags). The operator chooses the route for that
+  fix: the ordinary wip branch, or the private route, on which nothing
+  about the weakness reaches a public branch before the fix is merged.
+  The private route is on trial (operator, since 2026-11-27): the
+  operator sets up a draft security advisory with its temporary private
+  fork and the fix is written there; the planning and review session
+  gets the diff as one file the operator attaches, with the commit the
+  file was made from. CI cannot reach that fork, and the pre-commit hook
+  is off in a fresh clone until `npm install` has run; until the fix is
+  merged from the advisory, the local ladder and that hook are the only
+  mechanical checks.
 - Do not start implementing chunk N+1 while chunk N is uncommitted
   (dirty tree). Stop and say so. "go ahead anyway" from the operator
   overrides it for that chunk.
@@ -97,7 +126,9 @@ violate these most)
 ## Process facts
 
 - This project runs a two-session process: an implementing agent writes the
-  code; a separate Claude session, working with the operator, reviews plans
+  code; a separate Claude session (the planning and review session),
+  working with the operator, prepares the operator's prompts and
+  decisions and reviews plans, diffs
   and close-reports adversarially (no second-vendor review is in place);
   mechanical
   enforcement (tests, CI, janitor) verifies both; the human operator holds all
